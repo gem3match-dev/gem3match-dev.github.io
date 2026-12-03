@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Order to VAT Invoice — Yushu Studio</title>
+<meta name="description" content="A browser extension that turns marketplace order text into an A4 VAT invoice you can print. One-time purchase, 12 USD.">
+<style>
+  :root { --ink:#1a1f2e; --soft:#5b6478; --line:#e3e8f0; --accent:#5b7cfa; --bg:#edf0f8; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink);
+         font:15px/1.65 -apple-system,Segoe UI,Roboto,Helvetica,sans-serif; }
+  main { max-width:680px; margin:0 auto; padding:64px 24px 90px; }
+  h1 { font-size:28px; margin:0 0 8px; letter-spacing:-0.01em; }
+  .sub { color:var(--soft); margin:0 0 34px; }
+  h2 { font-size:17px; margin:36px 0 10px; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:14px;
+          padding:28px; margin:24px 0; }
+  .price { font-size:36px; font-weight:650; letter-spacing:-0.02em; margin:0 0 2px; }
+  .price small { font-size:14px; font-weight:500; color:var(--soft); }
+  ul { padding-left:20px; margin:14px 0; }
+  li { margin:6px 0; }
+  .buy { display:block; text-align:center; text-decoration:none; padding:15px;
+         border-radius:10px; background:var(--accent); color:#fff;
+         font-size:15px; font-weight:600; margin-top:18px; }
+  .buy:hover { filter:brightness(.95); }
+  table { width:100%; border-collapse:collapse; margin-top:10px; font-size:14px; }
+  td { padding:8px 0; border-bottom:1px solid var(--line); }
+  td:last-child { text-align:right; color:var(--soft); }
+  footer { margin-top:52px; padding-top:22px; border-top:1px solid var(--line);
+           color:var(--soft); font-size:13px; line-height:1.9; }
+  a { color:var(--accent); }
+  code { background:#f4f6fb; padding:2px 6px; border-radius:5px; font-size:13px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Order to VAT Invoice</h1>
+  <p class="sub">A browser extension for people who buy from marketplaces as a business.</p>
+
+  <div class="card">
+    <p class="price">$12 <small>one-time &middot; no subscription</small></p>
+    <p style="margin:10px 0 0;color:var(--soft)">Sold and delivered by Yushu Studio. Payment processed by Paddle
+    as Merchant of Record.</p>
+    <a class="buy" href="buy.html">Buy — $12</a>
+  </div>
+
+  <h2>What it does</h2>
+  <p>AliExpress, Temu and Amazon give you a payment confirmation, not a per-line invoice with
+  your tax number on it. This extension reads the order text off the page and lays it out as an
+  A4 VAT invoice you can print or save as PDF.</p>
+  <ul>
+    <li>Reads three order layouts: quantity in front, quantity before the price (Amazon), and the
+        three-separate-lines form you get when you copy an actual order page</li>
+    <li>Handles currency symbols before or after the amount, and all four decimal styles
+        (18.50, 18,50, 1,234.56, 1.234,56)</li>
+    <li>Ignores sizes such as 90x40 so they are not read as prices</li>
+    <li>Skips subtotal, shipping and tax lines, and tells you how many lines it skipped</li>
+    <li>Never recalculates your prices: what the page said is what prints</li>
+  </ul>
+
+  <h2>What you get</h2>
+  <table>
+    <tr><td>Browser extension (Chrome, Edge, any Chromium browser)</td><td>Unpacked folder</td></tr>
+    <tr><td>Invoice editor with company block, VAT number, invoice number, dates</td><td>Included</td></tr>
+    <tr><td>Three sample order blocks</td><td>Included</td></tr>
+    <tr><td>Runs offline, no account, no server, no upload</td><td>Included</td></tr>
+    <tr><td>Refund window</td><td>30 days</td></tr>
+  </table>
+
+  <h2>How it runs</h2>
+  <p>The extension reads the visible text of the current tab only when you press its button. That
+  text goes into the extension's own editor in the same browser. No network requests are made
+  at all. No analytics, no telemetry, no account.</p>
+
+  <h2>What it does not do</h2>
+  <p>It does not turn a marketplace receipt into an invoice issued by the seller; only the seller
+  can issue their own. It does not validate your VAT numbers or rates. It is not tax advice.
+  Whether the resulting document satisfies your local bookkeeping rules is between you and your
+  accountant.</p>
+
+  <h2>Support</h2>
+  <p>Write to <a href="mailto:longjiao1986@vip.qq.com">longjiao1986@vip.qq.com</a>. If it does not
+  work on your machine, say what you saw and we will fix it or refund you.</p>
+
+  <footer>
+    <strong>Yushu Studio</strong> (利州区鱼书摄影工作室), a sole proprietorship registered in
+    Guangyuan, Sichuan, China. Unified Social Credit Code 92510802MA6BMRFFXN. Operator: Chengjiao Long.
+    <br>
+    Payments are processed by Paddle.com Market Ltd as Merchant of Record.
+    <br>
+    <a href="legal/tos.html">Terms of Service</a> &middot;
+    <a href="legal/privacy.html">Privacy Policy</a> &middot;
+    <a href="legal/refund.html">Refund Policy</a>
+  </footer>
+</main>
+</body>
+</html>
