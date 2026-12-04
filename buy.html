@@ -1,114 +1,200 @@
 <!DOCTYPE html>
+
 <html lang="en">
+
 <head>
+
 <meta charset="utf-8">
+
 <meta name="viewport" content="width=device-width, initial-scale=1">
+
 <title>Order to VAT Invoice — get your copy</title>
+
 <style>
+
   :root { --ink:#1a1f2e; --soft:#5b6478; --line:#e3e8f0; --accent:#5b7cfa; --bg:#edf0f8; }
+
   * { box-sizing:border-box; }
+
   body { margin:0; background:var(--bg); color:var(--ink);
+
          font:15px/1.65 -apple-system,Segoe UI,Roboto,Helvetica,sans-serif; }
+
   main { max-width:640px; margin:0 auto; padding:64px 24px 90px; }
+
   h1 { font-size:26px; margin:0 0 8px; letter-spacing:-0.01em; }
+
   .sub { color:var(--soft); margin:0 0 30px; }
+
   .card { background:#fff; border:1px solid var(--line); border-radius:14px;
+
           padding:28px; margin:22px 0; }
+
   .price { font-size:34px; font-weight:650; letter-spacing:-0.02em; margin:0 0 4px; }
+
   .price small { font-size:14px; font-weight:500; color:var(--soft); }
+
   ul { padding-left:20px; margin:14px 0; }
+
   li { margin:5px 0; }
+
   button { width:100%; padding:14px; border:0; border-radius:10px; background:var(--accent);
+
            color:#fff; font-size:15px; font-weight:600; cursor:pointer; margin-top:8px; }
+
   button:hover { filter:brightness(.95); }
+
   button:disabled { opacity:.55; cursor:default; }
+
   .muted { color:var(--soft); font-size:13px; }
+
   .ok { display:none; }
+
   .ok.show { display:block; }
+
   a.dl { display:block; text-align:center; text-decoration:none; padding:14px;
+
          border-radius:10px; background:#1a1f2e; color:#fff; font-weight:600; margin-top:14px; }
+
   footer { margin-top:46px; padding-top:20px; border-top:1px solid var(--line);
+
            color:var(--soft); font-size:13px; }
+
   code { background:#f4f6fb; padding:2px 6px; border-radius:5px; font-size:13px; }
+
 </style>
+
 </head>
+
 <body>
+
 <main>
+
   <h1>Order to VAT Invoice</h1>
+
   <p class="sub">A browser extension for people who buy from marketplaces as a business.</p>
 
+
+
   <div class="card" id="buy">
+
     <p class="price">$12 <small>one-time, no subscription</small></p>
+
     <ul>
+
       <li>Reads the order text off an AliExpress, Temu or Amazon order page</li>
+
       <li>Lays it out as an A4 VAT invoice you can print or save as PDF</li>
+
       <li>Three order layouts, four decimal styles, sizes ignored</li>
+
       <li>Runs in your browser. No account, no server, no upload</li>
+
     </ul>
-    <button id="pay">Buy — $12</button>
+
+    <a id="pay" class="btn" href="https://longjiao5.gumroad.com/l/aliexpress-vat-invoice" target="_blank" rel="noopener" style="display:inline-block;text-decoration:none">Buy — $12</a>
+
     <p class="muted" style="margin-top:14px">Payment is handled by Paddle. Your card details
+
     never touch this site. 30-day refund, no questions.</p>
+
   </div>
+
+
 
   <div class="card ok" id="done">
+
     <p style="margin:0 0 4px;font-weight:650">Thanks — payment received.</p>
+
     <p class="muted" style="margin:0">Your download is below. Keep this page or bookmark it;
+
     you can come back with the same browser.</p>
+
     <a class="dl" id="dl" href="#" download>Download the extension (.zip)</a>
+
     <p class="muted" style="margin-top:16px">To install: unzip it, open
+
     <code>chrome://extensions</code>, turn on Developer mode, choose
+
     <i>Load unpacked</i>, and pick the unzipped folder.</p>
+
   </div>
 
+
+
   <footer>
+
     Yushu Studio, Guangyuan, Sichuan, China. Payments processed by Paddle.com Market Ltd as
+
     Merchant of Record. &middot; <a href="legal/refund.html">Refund policy</a>
+
     &middot; <a href="legal/tos.html">Terms</a>
+
     &middot; <a href="legal/privacy.html">Privacy</a>
+
   </footer>
+
 </main>
 
+
+
 <script src="https://cdn.paddle.com/paddle/v2/paddle.js"></script>
+
 <script>
+
 /* Paddle checkout, then reveal the download.
 
+
+
    Two honest notes about this page:
+
    1. The file URL below is not secret-protected. Anyone who reads this source can
+
       fetch the zip without paying. For a $12 tool that is a trade we accept for now;
+
       the URL is long and gets rotated whenever we ship a new build.
+
    2. The unlock happens in the browser, so it only persists for the buyer who
+
       finishes checkout here. If they clear storage they can pay again or write to us. */
 
+
+
 var CLIENT_TOKEN = 'live_171e0ca77cb59254865023dbac8';   // filled once Paddle gives us one
+
 var FILE_URL = 'https://gem3match-dev.github.io/built-and-measured/assets/order-to-vat-invoice-ext.zip';
 
-Paddle.Environment.set('production');
-Paddle.Initialize({
-  token: CLIENT_TOKEN,
-  eventCallback: function (data) {
-    if (data && data.name === 'checkout.completed') {
-      try { localStorage.setItem('otvi_paid', '1'); } catch (e) {}
-      unlock();
-    }
-  }
-});
+
+
+
+
+
 
 function unlock() {
+
   document.getElementById('buy').style.display = 'none';
+
   var d = document.getElementById('done');
+
   d.classList.add('show');
+
   document.getElementById('dl').href = FILE_URL;
+
 }
 
-document.getElementById('pay').addEventListener('click', function () {
-  Paddle.Checkout.open({
-    items: [{ priceId: 'pri_01m8y3k7f739qw6nb9ae2e0t72', quantity: 1 }],
-    settings: { successUrl: window.location.href }
-  });
-});
+
+
+
+
+
 
 /* Returning buyer with the same browser. */
+
 try { if (localStorage.getItem('otvi_paid') === '1') unlock(); } catch (e) {}
+
 </script>
+
 </body>
+
 </html>
+
