@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Measured: what a one-file denoiser actually does to real speech</title>
+<meta name="description" content="Ten controlled measurements of a spectral-subtraction denoiser on 30 seconds of real podcast speech. Noise floor drop and STOI intelligibility, per noise type, including the cases where it makes speech worse.">
+<style>
+  :root{
+    --bg:#eef1f7; --card:#fff; --accent:#5b7cfa; --ink:#202634;
+    --muted:#7a8498; --line:#e6eaf3; --bad:#d94f4f; --good:#2f8f5b;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);line-height:1.68;
+       font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+       -webkit-font-smoothing:antialiased}
+  main{max-width:60rem;margin:0 auto;padding:3.5rem 1.5rem 5rem}
+  .card{background:var(--card);border-radius:22px;padding:2.2rem 2.4rem;margin-bottom:1.6rem}
+  h1{font-size:2rem;line-height:1.2;letter-spacing:-.02em;margin:0 0 .7rem}
+  h2{font-size:1.05rem;margin:2rem 0 .9rem;letter-spacing:-.01em}
+  h2:first-child{margin-top:0}
+  p{margin:0 0 1rem}
+  .lede{color:var(--muted);font-size:1.02rem;margin:0}
+  .kicker{font-size:.78rem;text-transform:uppercase;letter-spacing:.14em;
+          color:var(--muted);font-weight:600;margin:0 0 .8rem}
+  table{width:100%;border-collapse:collapse;font-size:.92rem;margin:.4rem 0 1rem}
+  th,td{text-align:right;padding:.52rem .55rem;border-bottom:1px solid var(--line)}
+  th:first-child,td:first-child{text-align:left}
+  th{font-size:.76rem;text-transform:uppercase;letter-spacing:.06em;
+     color:var(--muted);font-weight:600;border-bottom:1.5px solid var(--line)}
+  td.num{font-variant-numeric:tabular-nums}
+  .drop{color:var(--good);font-weight:600}
+  .warn{color:var(--bad);font-weight:600}
+  .note{background:#f5f7fc;border-radius:12px;padding:1rem 1.2rem;font-size:.9rem;color:#4a5468}
+  code{background:#f0f3fa;padding:.12em .4em;border-radius:5px;font-size:.88em}
+  pre{background:#f0f3fa;padding:.9rem 1.1rem;border-radius:12px;overflow-x:auto;font-size:.86rem;margin:.6rem 0 1rem}
+  .bad-case{border-left:3px solid var(--bad);padding-left:1rem;margin:1rem 0}
+  ul{margin:.4rem 0 1rem;padding-left:1.3rem}
+  li{margin:.3rem 0}
+  a{color:var(--accent);text-decoration:none}
+  a:hover{text-decoration:underline}
+  footer{color:var(--muted);font-size:.88rem;margin-top:2rem;padding-top:1.4rem;border-top:1px solid var(--line)}
+  @media(max-width:640px){
+    main{padding:2rem 1rem 3rem}
+    .card{padding:1.5rem 1.3rem;border-radius:18px}
+    h1{font-size:1.5rem}
+    table{font-size:.82rem}
+    th,td{padding:.42rem .3rem}
+  }
+</style>
+</head>
+<body>
+<main>
+
+<div class="card">
+  <p class="kicker">Measured, not claimed</p>
+  <h1>What a single-file denoiser actually does to real speech</h1>
+  <p class="lede">Ten controlled runs. 30 seconds of real podcast speech, five noise types at two levels each.
+  Every number on this page comes from those runs. Including the two rows where it makes speech harder to follow.</p>
+</div>
+
+<div class="card">
+  <h2>Method</h2>
+  <p>Source: 30 seconds of speech from The Changelog, episode 693. Clean reference, no music bed.
+  Noise was added synthetically at two signal-to-noise ratios: 5 dB and 10 dB.</p>
+  <p>Two things were measured per run:</p>
+  <ul>
+    <li><strong>Noise floor drop</strong> in dB. How far the noise floor moved down. Bigger is better.</li>
+    <li><strong>STOI</strong>, 0 to 1. An intelligibility score. 1.0 means every word is as clear as the original.
+        0.97 is inaudible. 0.73 means some consonants got eaten. It is measured against the clean source,
+        not against the noisy input, because measuring against the noisy input only tells you how much of the
+        noise is still there.</li>
+  </ul>
+</div>
+
+<div class="card">
+  <h2>All ten runs</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Noise</th><th>SNR</th><th>Before</th><th>After</th><th>Drop</th><th>STOI</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>50 Hz hum</td><td class="num">5 dB</td><td class="num">−19.5 dB</td><td class="num">−31.2 dB</td><td class="num drop">+11.7</td><td class="num">0.970</td></tr>
+      <tr><td>50 Hz hum</td><td class="num">10 dB</td><td class="num">−22.3 dB</td><td class="num">−31.5 dB</td><td class="num drop">+9.2</td><td class="num">0.979</td></tr>
+      <tr><td>Hiss</td><td class="num">5 dB</td><td class="num">−19.4 dB</td><td class="num">−24.0 dB</td><td class="num drop">+4.6</td><td class="num">0.934</td></tr>
+      <tr><td>Hiss</td><td class="num">10 dB</td><td class="num">−21.6 dB</td><td class="num">−28.0 dB</td><td class="num drop">+6.3</td><td class="num">0.958</td></tr>
+      <tr><td>Fan / AC</td><td class="num">5 dB</td><td class="num">−20.0 dB</td><td class="num">−24.4 dB</td><td class="num drop">+4.4</td><td class="num">0.847</td></tr>
+      <tr><td>Fan / AC</td><td class="num">10 dB</td><td class="num">−22.0 dB</td><td class="num">−28.5 dB</td><td class="num drop">+6.5</td><td class="num">0.911</td></tr>
+      <tr><td>Keyboard</td><td class="num">5 dB</td><td class="num">−29.8 dB</td><td class="num">−36.7 dB</td><td class="num drop">+6.9</td><td class="num warn">0.732</td></tr>
+      <tr><td>Keyboard</td><td class="num">10 dB</td><td class="num">−25.9 dB</td><td class="num">−31.9 dB</td><td class="num drop">+6.1</td><td class="num warn">0.817</td></tr>
+      <tr><td>White noise</td><td class="num">5 dB</td><td class="num">−19.6 dB</td><td class="num">−24.1 dB</td><td class="num drop">+4.5</td><td class="num">0.813</td></tr>
+      <tr><td>White noise</td><td class="num">10 dB</td><td class="num">−21.9 dB</td><td class="num">−27.8 dB</td><td class="num drop">+6.0</td><td class="num">0.886</td></tr>
+    </tbody>
+  </table>
+  <p class="note">Average noise-floor drop: <strong>6.6 dB</strong>. Best 11.7 dB, worst 4.4 dB.
+  Red STOI values are the two runs where the noise went down but the words got harder to follow.</p>
+</div>
+
+<div class="card">
+  <h2>Where it does nothing useful</h2>
+  <p>Mains hum is the strong case. 9 to 12 dB down with speech left alone.</p>
+  <p>Hiss and fan noise: 4 to 6 dB down. Useful, not dramatic.</p>
+
+  <div class="bad-case">
+    <p><strong>Keyboard clicks make speech worse, not better.</strong>
+    At 5 dB the noise floor drops 6.9 dB but STOI falls to 0.732. Transients look like speech onsets
+    to a spectral filter, so it removes part of the consonant along with the click.
+    If a recording is full of keyboard noise, running this leaves the words harder to follow than before.</p>
+  </div>
+
+  <p><strong>Already-clean audio:</strong> nothing to remove. On the unmodified track the noise floor moved 2.4 dB.
+  That is not a defect, there was no noise in it.</p>
+
+  <p><strong>Reverb:</strong> untouched, on purpose. Reflections are not noise and subtraction does not undo them.</p>
+  <p><strong>Overlapping speakers:</strong> it cannot separate sources and may suppress one of them.</p>
+  <p><strong>Clipped audio:</strong> what is gone cannot come back.</p>
+  <p><strong>Very low bitrate:</strong> partly reduced at best.</p>
+</div>
+
+<div class="card">
+  <h2>Why the tool is one readable file</h2>
+  <p>Version 2.0 shipped a compiled engine and told people to install from PyPI. That package was a different
+  artefact from the file the buyer had just paid for, and when the compile failed on their machine there was no
+  way forward. Buyers hit it. I hit it too, testing my own release.</p>
+  <p>3.0 is one Python file. The tuning constants are visible in it: the Hann window, the 25th-percentile noise
+  estimate, the three subtraction modes and their thresholds.</p>
+  <p>What that costs: anyone can read the recipe and reimplement it. What it buys: the file you paid for runs.
+  I would rather hand over the recipe than sell something that does not install.</p>
+  <pre>python speech_denoise.py noisy.wav
+python speech_denoise.py --report noisy.wav</pre>
+  <p>Requires Python 3.9+ and numpy. Nothing else for a plain wav. The download is 6.7 KB.</p>
+</div>
+
+<div class="card">
+  <h2>Licence and price</h2>
+  <p>Free for personal use, study, teaching and hobby projects with no revenue.</p>
+  <p><strong>$9 once for commercial use</strong>: client work, paid podcasts or channels, audio inside a product
+  you sell, anything done as part of a job.</p>
+  <p>Same file either way. No crippled build, no file limit, no watermark, no subscription, no expiry.
+  30-day refund if it does not help your recordings. Students, teachers and non-profits: write in and a
+  commercial licence is normally granted free.</p>
+  <p><a href="https://longjiao5.gumroad.com/l/hyotu">Get it on Gumroad</a> ·
+     <a href="https://github.com/gem3match-dev/speech-denoise">Source and issue tracker</a></p>
+</div>
+
+<footer>
+  Measured 2026-12 on one machine. Your recordings will not match these numbers exactly; different noise,
+  different microphone, different room. The relative ordering of noise types should hold.
+</footer>
+
+</main>
+</body>
+</html>
