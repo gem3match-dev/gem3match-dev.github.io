@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Small tools, measured — Chengjiao Long</title>
+<meta name="description" content="Eight small tools for audio, video colour, invoices and game assets. Each one ships with the measurements behind it, including where it performs badly.">
+<link rel="canonical" href="https://gem3match-dev.github.io/store/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Small tools, measured">
+<meta property="og:description" content="Eight small tools for audio, video colour, invoices and game assets. Each ships with the measurements behind it.">
+<meta property="og:url" content="https://gem3match-dev.github.io/store/">
+<style>
+  :root{
+    --ink:#12161a; --mid:#5b6672; --faint:#8a949e; --line:#e4e9ee;
+    --bg:#fbfcfd; --card:#fff; --accent:#0d5f4a; --accentbg:#e8f4ef;
+    --free:#5a6b7a; --freebg:#eef2f6;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    -webkit-font-smoothing:antialiased}
+  .wrap{max-width:940px;margin:0 auto;padding:0 22px}
+  header{padding:56px 0 34px;border-bottom:1px solid var(--line)}
+  h1{font-size:33px;line-height:1.2;margin:0 0 14px;letter-spacing:-.02em;font-weight:700}
+  .lede{color:var(--mid);margin:0;max-width:640px;font-size:16.5px}
+  .lede b{color:var(--ink);font-weight:640}
+
+  .group{padding:34px 0 8px}
+  .group-head{display:flex;align-items:baseline;gap:12px;margin-bottom:16px}
+  .group-head h2{font-size:13px;letter-spacing:.11em;text-transform:uppercase;
+    color:var(--faint);margin:0;font-weight:700}
+  .group-head .rule{flex:1;height:1px;background:var(--line)}
+
+  .item{background:var(--card);border:1px solid var(--line);border-radius:10px;
+    padding:20px 22px;margin-bottom:12px;transition:border-color .15s}
+  .item:hover{border-color:#c8d3dc}
+  .item-top{display:flex;align-items:flex-start;justify-content:space-between;gap:18px}
+  .item h3{margin:0 0 7px;font-size:17.5px;letter-spacing:-.01em;font-weight:650;line-height:1.35}
+  .item h3 a{color:inherit;text-decoration:none}
+  .item h3 a:hover{color:var(--accent);text-decoration:underline}
+  .item p{margin:0;color:var(--mid);font-size:14.6px;line-height:1.58}
+  .item p em{font-style:normal;color:var(--ink);background:#fdf6e3;padding:0 3px;border-radius:2px}
+  .price{flex-shrink:0;text-align:right;font-variant-numeric:tabular-nums}
+  .price .amt{display:block;font-size:19px;font-weight:700;letter-spacing:-.02em}
+  .price .per{display:block;font-size:11.5px;color:var(--faint);letter-spacing:.04em;
+    text-transform:uppercase;margin-top:1px}
+  .price.free .amt{color:var(--free);font-size:14px;font-weight:650}
+  .buy{display:inline-block;margin-top:12px;font-size:13.5px;font-weight:640;
+    color:var(--accent);text-decoration:none;border-bottom:1px solid #bfd9cf;padding-bottom:1px}
+  .buy:hover{border-bottom-color:var(--accent)}
+
+  .truth{margin-top:12px;padding:11px 14px;background:#f7f9fa;
+    border-left:2px solid #d6dee5;border-radius:0 5px 5px 0;
+    font-size:13.2px;color:var(--mid);line-height:1.55}
+  .truth b{color:var(--ink);font-weight:620}
+
+  footer{padding:40px 0 64px;color:var(--mid);font-size:14px;border-top:1px solid var(--line);margin-top:26px}
+  footer a{color:var(--accent);text-decoration:none}
+  footer a:hover{text-decoration:underline}
+  footer p{margin:0 0 10px}
+  @media(max-width:620px){
+    h1{font-size:26px}
+    .item-top{flex-direction:column;gap:8px}
+    .price{text-align:left}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <h1>Small tools, and the numbers behind them</h1>
+    <p class="lede">
+      Eight tools for audio, video colour, invoices and game assets. Each one does a single
+      job. Each one ships with the measurement that produced it, <b>including the cases where
+      it performs worse than doing nothing</b> — so you can tell before paying whether it fits
+      your material.
+    </p>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <div class="group">
+    <div class="group-head"><h2>Audio</h2><div class="rule"></div></div>
+
+    <div class="item">
+      <div class="item-top">
+        <div>
+          <h3><a href="https://longjiao5.gumroad.com/l/hyotu">speech-denoise</a></h3>
+          <p>
+            Strips hum, fan noise and hiss from a recording while keeping the words
+            intelligible. One command, no server, the audio never leaves your machine.
+            Personal use is free; the licence covers client and paid work.
+          </p>
+          <div class="truth">
+            <b>What the measurement says:</b> scored with STOI (an intelligibility metric)
+            across 24 real-voice and noise combinations. Average gain +0.0111, 16 improved,
+            8 unchanged, and the worst case was <em>−0.0029</em> — it can make speech
+            marginally less clear. The table is on the page. It does not remove reverb and it
+            cannot separate two people talking at once.
+          </div>
+          <a class="buy" href="https://longjiao5.gumroad.com/l/hyotu">Get the commercial licence</a>
+        </div>
+        <div class="price"><span class="amt">$9</span><span class="per">once</span></div>
+      </div>
+    </div>
+
+    <div class="item">
+      <div class="item-top">
+        <div>
+          <h3><a href="https://longjiao5.gumroad.com/l/npc-voice-pack-560">NPC Voice Pack — 560 Mandarin lines</a></h3>
+          <p>
+            Five characters, six situations each: battle, shop, quest, emotion, ambient and
+            death. 17.6 minutes of audio for game dialogue.
+          </p>
+          <div class="truth">
+            <b>How it was made:</b> synthesised, not recorded by actors. 405 of the 560 lines
+            were transcribed back and matched exactly. Combat lines are delivered evenly rather
+            than shouted. A free 38-second preview of the same lines is on the product page — if
+            the voice does not suit your scene you will know before paying.
+          </div>
+          <a class="buy" href="https://longjiao5.gumroad.com/l/npc-voice-pack-560">Hear the preview</a>
+        </div>
+        <div class="price"><span class="amt">$9</span><span class="per">once</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="group">
+    <div class="group-head"><h2>Video colour</h2><div class="rule"></div></div>
+
+    <div class="item">
+      <div class="item-top">
+        <div>
+          <h3><a href="https://longjiao5.gumroad.com/l/signal-lut-sampler">Log to Rec.709 LUTs — sampler</a></h3>
+          <p>
+            One conversion LUT per camera: Sony S-Log3, Apple Log, Canon C-Log3, Panasonic
+            V-Log, DJI D-Log, Fuji F-Log and F-Log2. Straight to Rec.709, nothing to sign up for.
+          </p>
+          <div class="truth">
+            <b>Why these exist:</b> most free LUT packs are somebody's grade baked into a file,
+            which is why footage comes out looking like theirs. These are conversion only —
+            measured at 18% grey rather than eyeballed. Free, so you can judge the maths before
+            buying the creative set.
+          </div>
+          <a class="buy" href="https://longjiao5.gumroad.com/l/signal-lut-sampler">Download free</a>
+        </div>
+        <div class="price free"><span class="amt">Free</span></div>
+      </div>
+    </div>
+
+    <div class="item">
+      <div class="item-top">
+        <div>
+          <h3><a href="https://longjiao5.gumroad.com/l/signal-luts">SIGNAL — cinematic LUTs for 9 cameras</a></h3>
+          <p>
+            20 creative looks for footage that is technically correct but does not yet look
+            like a film. Load one, done.
+          </p>
+          <div class="truth">
+            <b>One of these was broken.</b> An early build had a LUT that drained the colour out
+            of skin tones. The product page names which one and why it happened, rather than
+            quietly shipping a fix.
+          </div>
+          <a class="buy" href="https://longjiao5.gumroad.com/l/signal-luts">See the nine profiles</a>
+        </div>
+        <div class="price"><span class="amt">$24</span><span class="per">once</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="group">
+    <div class="group-head"><h2>Invoices &amp; documents</h2><div class="rule"></div></div>
+
+    <div class="item">
+      <div class="item-top">
+        <div>
+          <h3><a href="https://longjiao5.gumroad.com/l/aliexpress-vat-invoice">VAT Invoice Generator for marketplace orders</a></h3>
+          <p>
+            AliExpress, Temu and Amazon hand you a payment confirmation, not a VAT invoice.
+            If you resell the goods or book the purchase as a business expense, your accountant
+            needs a document with the supplier's name, tax number and itemised lines. This
+            formats that document.
+          </p>
+          <div class="truth">
+            <b>What it does not do:</b> it does not verify that the numbers you type are
+            correct, it does not check a VAT number against any registry, and it is not tax
+            advice. Check the output against your local rules before filing.
+          </div>
+          <a class="buy" href="https://longjiao5.gumroad.com/l/aliexpress-vat-invoice">Get it</a>
+        </div>
+        <div class="price"><span class="amt">$12</span><span class="per">once</span></div>
+      </div>
+    </div>
+
+    <div class="item">
+      <div class="item-top">
+        <div>
+          <h3><a href="https://longjiao5.gumroad.com/l/a4-pdf-invoice">A4 PDF Invoice Generator — full source</a></h3>
+          <p>
+            Single-file HTML invoice generator producing print-exact A4 PDFs. No server, no
+            build step, no dependencies. This is the source, for people who want to change the
+            template rather than just fill it in.
+          </p>
+          <div class="truth">
+            <b>Included:</b> the generator, the print stylesheet that makes A4 margins line up,
+            and notes on the font embedding quirk that breaks Chinese supplier names if you
+            skip the right flag.
+          </div>
+          <a class="buy" href="https://longjiao5.gumroad.com/l/a4-pdf-invoice">Get the source</a>
+        </div>
+        <div class="price"><span class="amt">$19</span><span class="per">once</span></div>
+      </div>
+    </div>
+
+    <div class="item">
+      <div class="item-top">
+        <div>
+          <h3><a href="https://longjiao5.gumroad.com/l/ujhuir">PDF Template Generator — HTML to A4</a></h3>
+          <p>
+            Turns an HTML template into a paginated A4 PDF. Form on the left, live sheet on the
+            right, one button to print.
+          </p>
+          <div class="truth">
+            <b>Free</b> — it exists as the demo for the paid source above, so you can see the
+            layout engine working before deciding whether you need to modify it.
+          </div>
+          <a class="buy" href="https://longjiao5.gumroad.com/l/ujhuir">Try it</a>
+        </div>
+        <div class="price free"><span class="amt">Free</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="group">
+    <div class="group-head"><h2>Language</h2><div class="rule"></div></div>
+
+    <div class="item">
+      <div class="item-top">
+        <div>
+          <h3><a href="https://longjiao5.gumroad.com/l/english-listening-practice">English Listening Practice — 30 conversations</a></h3>
+          <p>
+            Thirty short real-life dialogues with transcripts, for people who read English
+            better than they follow it spoken.
+          </p>
+          <div class="truth">
+            <b>Who it is for:</b> learners stuck at the point where text is easy and speech is
+            not. Each conversation comes with the transcript, so you can check what you
+            misheard instead of guessing.
+          </div>
+          <a class="buy" href="https://longjiao5.gumroad.com/l/english-listening-practice">Listen to samples</a>
+        </div>
+        <div class="price"><span class="amt">$9</span><span class="per">once</span></div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  <div class="wrap">
+    <p>
+      Everything is a one-time payment. No subscriptions, no accounts, no licence server
+      phoning home. 30-day refund on paid items if it does not do what the page says.
+    </p>
+    <p>
+      Source for most of it: <a href="https://github.com/gem3match-dev">github.com/gem3match-dev</a>
+      · Longer write-ups on measurement and failure:
+      <a href="https://dev.to/gem3match">dev.to/gem3match</a>
+    </p>
+    <p style="color:var(--faint);font-size:13px">
+      Questions before buying: <a href="mailto:longjiao1986@vip.qq.com">longjiao1986@vip.qq.com</a>
+    </p>
+  </div>
+</footer>
+
+</body>
+</html>
