@@ -100,23 +100,7 @@
 
 
 
-  <div class="card ok" id="done">
-
-    <p style="margin:0 0 4px;font-weight:650">Thanks — payment received.</p>
-
-    <p class="muted" style="margin:0">Your download is below. Keep this page or bookmark it;
-
-    you can come back with the same browser.</p>
-
-    <a class="dl" id="dl" href="#" download>Download the extension (.zip)</a>
-
-    <p class="muted" style="margin-top:16px">To install: unzip it, open
-
-    <code>chrome://extensions</code>, turn on Developer mode, choose
-
-    <i>Load unpacked</i>, and pick the unzipped folder.</p>
-
-  </div>
+  
 
 
 
@@ -135,59 +119,7 @@
 
 
 
-<script>
 
-/* Gumroad checkout, then reveal the download.
-
-
-
-   Two honest notes about this page:
-
-   1. The file URL below is not secret-protected. Anyone who reads this source can
-
-      fetch the zip without paying. For a $19 tool that is a trade we accept for now;
-
-      the URL is long and gets rotated whenever we ship a new build.
-
-   2. The unlock happens in the browser, so it only persists for the buyer who
-
-      finishes checkout here. If they clear storage they can pay again or write to us. */
-
-
-
-var CLIENT_TOKEN = 'live_171e0ca77cb59254865023dbac8';   // payment handled by Gumroad
-
-var FILE_URL = 'https://cdn.jsdelivr.net/gh/gem3match-dev/gem3match-dev.github.io@main/built-and-measured/assets/order-to-vat-invoice-ext-1.0.7.zip';
-
-
-
-
-
-
-
-function unlock() {
-
-  document.getElementById('buy').style.display = 'none';
-
-  var d = document.getElementById('done');
-
-  d.classList.add('show');
-
-  document.getElementById('dl').href = FILE_URL;
-
-}
-
-
-
-
-
-
-
-/* Returning buyer with the same browser. */
-
-try { if (localStorage.getItem('otvi_paid') === '1') unlock(); } catch (e) {}
-
-</script>
 
 </body>
 
