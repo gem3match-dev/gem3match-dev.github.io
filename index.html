@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Yushu Studio — two small tools, both built around one measurement</title>
-<meta name="description" content="Two products: a browser LUT previewer with 19 measured film looks, and a VAT invoice generator for marketplace orders. Both run locally, both do one thing.">
+<title>Yushu Studio — eight small tools, each built around one measurement</title>
+<meta name="description" content="Eight tools for audio, video colour, invoices and game assets. Each ships with the measurement that produced it, including where it performs worse than doing nothing. No subscription, no account.">
 <link rel="canonical" href="https://gem3match-dev.github.io/">
 <style>
 :root{--ink:#15171c;--dim:#5c6472;--line:#e2e5eb;--bg:#fafafc}
@@ -30,25 +30,58 @@ footer a{color:var(--dim);margin-right:16px}
 <body>
 <header><div class="wrap"><b>Yushu Studio</b></div></header>
 <div class="wrap">
-<h1>Two tools. Each one exists because a number was wrong.</h1>
-<p class="sub">Both run in the browser or on your machine. Neither has a subscription, an account, or a server that sees your files.</p>
+<h1>Eight small tools. Each one exists because a number was wrong.</h1>
+<p class="sub">Audio, colour, invoices, game assets. Everything runs on your machine. No subscription, no account, no server that sees your files.</p>
 
 <div class="card">
 <h2><a href="signal-luts/">SIGNAL LUTs — measured film looks</a></h2>
-<p>19 creative grades, 6 skin-tone grades and 9 camera log conversions. Each one was checked for two things a 3D cube view hides: whether it shifts a neutral 50% grey, and where it clips. The first version I built clipped 22% of the image at full strength while looking perfectly smooth in the cube viewer.</p>
-<p class="meta">Free browser previewer · 19 looks · your photo never leaves the page</p>
-<a class="btn" href="signal-luts/try/">Try it with your own photo</a>
-<a class="btn alt" href="signal-luts/" style="margin-left:8px">How the numbers were measured</a>
+<p>19 creative grades, 6 skin-tone grades and 9 camera log conversions. Each one checked for two things a 3D cube view hides: whether it shifts neutral 50% grey, and where it clips. The first version clipped 22% of the image at full strength while looking perfectly smooth in the cube viewer.</p>
+<p class="meta">Free browser preview · $39 full pack</p>
 </div>
 
 <div class="card">
-<h2><a href="vat-invoice/">Order to VAT Invoice</a></h2>
-<p>A browser extension that reads order text from AliExpress, Temu and Amazon and lays it out as a printable A4 VAT invoice. Built for people who buy from marketplaces as a business and have to file the paperwork afterwards.</p>
-<p class="meta">One-time purchase, 12 USD · Chrome and Edge</p>
-<a class="btn" href="buy.html">Buy — 12 USD</a>
+<h2><a href="speech-denoise/">speech-denoise — strip hum and hiss, then hit −16 LUFS</a></h2>
+<p>One command. <code>--report</code> is free and unlimited: it tells you what the tool would do to your own recording, including when it makes things worse. The licence covers writing the file and the podcast loudness pass.</p>
+<p class="meta">Free to measure · $9 for the licence</p>
 </div>
 
-<p class="sub" style="margin-top:34px">Questions, or something did not work: <a href="mailto:longjiao1986@vip.qq.com">longjiao1986@vip.qq.com</a></p>
+<div class="card">
+<h2><a href="store/">Chinese NPC voice pack — 560 lines, 5 characters</a></h2>
+<p>Wuxia and xianxia register, not translated English. Five voices across battle, shop, quest, emotion, ambient and death. Every line was transcribed back and scored — 405 of 560 came back exact, and the failures are named in the pack.</p>
+<p class="meta">One character free · $12 on itch.io · $19 direct</p>
+</div>
+
+<div class="card">
+<h2><a href="vat-invoice-generator/">VAT invoice generator — marketplace orders to A4</a></h2>
+<p>Paste an AliExpress, Temu or Amazon order, get a VAT invoice PDF. Nine amount conventions, size rows ignored, runs offline. It prints what the receipt says and does not verify the numbers.</p>
+<p class="meta">$15 one-time</p>
+</div>
+
+<div class="card">
+<h2><a href="match3-canvas-engine/">PDF template generator + match-3 engine</a></h2>
+<p>Two MIT-licensed tools in one file each. The generator turns an HTML template into paginated A4 at exact millimetre geometry. The match-3 engine is hand-written canvas, no framework, no dependency.</p>
+<p class="meta">Free template · $29 full generator source</p>
+</div>
+
+<div class="card">
+<h2><a href="free-english-listening-practice/">English listening practice — 30 conversations</a></h2>
+<p>60 audio files, 150 questions, 150 gap fills, 180 vocabulary items, 42-page workbook. Ten conversations are free so you can hear the format before buying.</p>
+<p class="meta">10 free · $15 for all 30</p>
+</div>
+
+<div class="card">
+<h2><a href="denoise-measured/">What the denoiser actually measures</a></h2>
+<p>The measurement page behind speech-denoise: 24 noise combinations, STOI scored, including the ones where the tool makes speech harder to follow. Read this before deciding whether the $9 buys you anything.</p>
+<p class="meta">Free</p>
+</div>
+
+<div class="card">
+<h2><a href="buy.html">Order to VAT Invoice — the browser extension</a></h2>
+<p>A extension that reads the order text off a marketplace page and lays it out as a printable invoice. Three order layouts, four decimal styles. No account, no upload.</p>
+<p class="meta">$15 one-time</p>
+</div>
+
+<p class="sub" style="margin-top:34px">Every product page carries the measurement that produced it, including the cases where it performs worse than doing nothing. If a number on this site looks wrong, write to <a href="mailto:longjiao1986@vip.qq.com">longjiao1986@vip.qq.com</a> and it will be checked.</p>
 </div>
 <footer><div class="wrap">
 Yushu Studio — Chengjiao Long, Guangyuan, Sichuan, China.<br>
